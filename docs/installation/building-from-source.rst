@@ -327,6 +327,10 @@ Build options
   automated build systems that configure the proper paths in the
   environment variables (e.g. Buildroot).
 
+* Config setting: ``-C frame-pointers=disable``. Skips building the C
+  extensions with frame pointers enabled (``-fno-omit-frame-pointer``), which
+  are on by default as recommended by :pep:`831`.
+
 * Config setting: ``-C debug=true``. Adds a debugging flag to the include and
   library search process to dump all paths searched for and found to stdout.
 

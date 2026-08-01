@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import os
+import platform
 import re
 import shutil
 import struct
@@ -370,6 +371,7 @@ class pil_build_ext(build_ext):
         ]
         + [
             ("disable-platform-guessing", None, "Disable platform guessing"),
+            ("disable-frame-pointers", None, "Disable frame pointers"),
             ("debug", None, "Debug logging"),
         ]
     )
@@ -381,6 +383,9 @@ class pil_build_ext(build_ext):
     def initialize_options(self) -> None:
         self.disable_platform_guessing = self.check_configuration(
             "platform-guessing", "disable"
+        )
+        self.disable_frame_pointers = self.check_configuration(
+            "frame-pointers", "disable"
         )
         build_ext.initialize_options(self)
         for x in self.feature:
@@ -1022,6 +1027,18 @@ class pil_build_ext(build_ext):
         # Workaround for distutils free-threading bug: https://github.com/pypa/distutils/issues/439
         if self.compiler.compiler_type == "msvc" and not self.compiler.initialized:
             self.compiler.initialize()
+
+        if (
+            sys.platform != "win32" or PLATFORM_MINGW
+        ) and not self.disable_frame_pointers:
+            # Build with frame pointers enabled, preparation for PEP 831
+            # Can be disabled with: -C frame-pointers=disable
+            frame_pointer_args = ["-fno-omit-frame-pointer"]
+            if platform.machine().lower() in ("amd64", "x86_64", "arm64", "aarch64"):
+                # only recognized on x86 and ARM64
+                frame_pointer_args.append("-mno-omit-leaf-frame-pointer")
+            for extension in self.extensions:
+                extension.extra_compile_args += frame_pointer_args
 
         build_ext.build_extensions(self)
 
