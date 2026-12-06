@@ -960,9 +960,10 @@ def test_roundtrip_info_duration_combined(tmp_path: Path) -> None:
         im.save(out, save_all=True)
 
     with Image.open(out) as reloaded:
-        assert [
-            frame.info["duration"] for frame in ImageSequence.Iterator(reloaded)
-        ] == [1000, 2000]
+        assert (
+            [frame.info["duration"] for frame in ImageSequence.Iterator(reloaded)]
+            == [1000, 2000]
+        )
 
 
 def test_identical_frames(tmp_path: Path) -> None:

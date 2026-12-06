@@ -130,14 +130,12 @@ class Viewer:
         executable = (not pyinstaller and sys.executable) or shutil.which("python3")
 
         if executable:
-            subprocess.Popen(
-                [
-                    executable,
-                    "-c",
-                    "import os, sys, time; time.sleep(20); os.remove(sys.argv[1])",
-                    path,
-                ]
-            )
+            subprocess.Popen([
+                executable,
+                "-c",
+                "import os, sys, time; time.sleep(20); os.remove(sys.argv[1])",
+                path,
+            ])
 
 
 # --------------------------------------------------------------------

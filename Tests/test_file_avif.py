@@ -398,19 +398,17 @@ class TestFileAvif:
         assert_xmp_orientation(xmp, 3)
 
     def test_xmp_save(self, tmp_path: Path) -> None:
-        xmp_arg = "\n".join(
-            [
-                '<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>',
-                '<x:xmpmeta xmlns:x="adobe:ns:meta/">',
-                ' <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">',
-                '  <rdf:Description rdf:about=""',
-                '    xmlns:tiff="http://ns.adobe.com/tiff/1.0/"',
-                '   tiff:Orientation="1"/>',
-                " </rdf:RDF>",
-                "</x:xmpmeta>",
-                '<?xpacket end="r"?>',
-            ]
-        )
+        xmp_arg = "\n".join([
+            '<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>',
+            '<x:xmpmeta xmlns:x="adobe:ns:meta/">',
+            ' <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">',
+            '  <rdf:Description rdf:about=""',
+            '    xmlns:tiff="http://ns.adobe.com/tiff/1.0/"',
+            '   tiff:Orientation="1"/>',
+            " </rdf:RDF>",
+            "</x:xmpmeta>",
+            '<?xpacket end="r"?>',
+        ])
         with Image.open(TEST_AVIF_FILE) as im:
             test_file = tmp_path / "temp.avif"
             im.save(test_file, xmp=xmp_arg)

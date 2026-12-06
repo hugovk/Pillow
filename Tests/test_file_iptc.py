@@ -107,8 +107,8 @@ def test_getiptcinfo_jpg_found() -> None:
 
     # Assert
     assert isinstance(iptc, dict)
-    assert iptc[(2, 90)] == b"Budapest"
-    assert iptc[(2, 101)] == b"Hungary"
+    assert iptc[2, 90] == b"Budapest"
+    assert iptc[2, 101] == b"Hungary"
 
 
 def test_getiptcinfo_fotostation() -> None:

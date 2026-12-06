@@ -277,35 +277,33 @@ class TestFileLibTiff(LibTiffTestCase):
 
         custom = {
             37000 + k: v
-            for k, v in enumerate(
-                [
-                    Tc(4, TiffTags.SHORT, True),
-                    Tc(123456789, TiffTags.LONG, True),
-                    Tc(-4, TiffTags.SIGNED_BYTE, False),
-                    Tc(-4, TiffTags.SIGNED_SHORT, False),
-                    Tc(-123456789, TiffTags.SIGNED_LONG, False),
-                    Tc(TiffImagePlugin.IFDRational(4, 7), TiffTags.RATIONAL, True),
-                    Tc(4.25, TiffTags.FLOAT, True),
-                    Tc(4.25, TiffTags.DOUBLE, True),
-                    Tc("custom tag value", TiffTags.ASCII, True),
-                    Tc(b"custom tag value", TiffTags.BYTE, True),
-                    Tc((4, 5, 6), TiffTags.SHORT, True),
-                    Tc((123456789, 9, 34, 234, 219387, 92432323), TiffTags.LONG, True),
-                    Tc((-4, 9, 10), TiffTags.SIGNED_BYTE, False),
-                    Tc((-4, 5, 6), TiffTags.SIGNED_SHORT, False),
-                    Tc(
-                        (-123456789, 9, 34, 234, 219387, -92432323),
-                        TiffTags.SIGNED_LONG,
-                        False,
-                    ),
-                    Tc((4.25, 5.25), TiffTags.FLOAT, True),
-                    Tc((4.25, 5.25), TiffTags.DOUBLE, True),
-                    # array of TIFF_BYTE requires bytes instead of tuple for backwards
-                    # compatibility
-                    Tc(bytes([4]), TiffTags.BYTE, True),
-                    Tc(bytes((4, 9, 10)), TiffTags.BYTE, True),
-                ]
-            )
+            for k, v in enumerate([
+                Tc(4, TiffTags.SHORT, True),
+                Tc(123456789, TiffTags.LONG, True),
+                Tc(-4, TiffTags.SIGNED_BYTE, False),
+                Tc(-4, TiffTags.SIGNED_SHORT, False),
+                Tc(-123456789, TiffTags.SIGNED_LONG, False),
+                Tc(TiffImagePlugin.IFDRational(4, 7), TiffTags.RATIONAL, True),
+                Tc(4.25, TiffTags.FLOAT, True),
+                Tc(4.25, TiffTags.DOUBLE, True),
+                Tc("custom tag value", TiffTags.ASCII, True),
+                Tc(b"custom tag value", TiffTags.BYTE, True),
+                Tc((4, 5, 6), TiffTags.SHORT, True),
+                Tc((123456789, 9, 34, 234, 219387, 92432323), TiffTags.LONG, True),
+                Tc((-4, 9, 10), TiffTags.SIGNED_BYTE, False),
+                Tc((-4, 5, 6), TiffTags.SIGNED_SHORT, False),
+                Tc(
+                    (-123456789, 9, 34, 234, 219387, -92432323),
+                    TiffTags.SIGNED_LONG,
+                    False,
+                ),
+                Tc((4.25, 5.25), TiffTags.FLOAT, True),
+                Tc((4.25, 5.25), TiffTags.DOUBLE, True),
+                # array of TIFF_BYTE requires bytes instead of tuple for backwards
+                # compatibility
+                Tc(bytes([4]), TiffTags.BYTE, True),
+                Tc(bytes((4, 9, 10)), TiffTags.BYTE, True),
+            ])
         }
 
         def check_tags(
@@ -339,13 +337,11 @@ class TestFileLibTiff(LibTiffTestCase):
 
         # Test without types. This only works for some types, int for example are
         # always encoded as LONG and not SIGNED_LONG.
-        check_tags(
-            {
-                tag: tagdata.value
-                for tag, tagdata in custom.items()
-                if tagdata.supported_by_default
-            }
-        )
+        check_tags({
+            tag: tagdata.value
+            for tag, tagdata in custom.items()
+            if tagdata.supported_by_default
+        })
 
     def test_osubfiletype(self, tmp_path: Path) -> None:
         outfile = tmp_path / "temp.tif"
@@ -1112,14 +1108,12 @@ class TestFileLibTiff(LibTiffTestCase):
         with Image.open("Tests/images/tiff_16bit_RGB.tiff") as im:
             assert im.mode == "RGB"
             assert im.size == (100, 40)
-            assert im.tile, [
-                (
-                    "libtiff",
-                    (0, 0, 100, 40),
-                    0,
-                    ("RGB;16N", "tiff_adobe_deflate", False, 8),
-                )
-            ]
+            assert im.tile, [(
+                "libtiff",
+                (0, 0, 100, 40),
+                0,
+                ("RGB;16N", "tiff_adobe_deflate", False, 8),
+            )]
             im.load()
 
             assert_image_equal_tofile(im, "Tests/images/tiff_16bit_RGB_target.png")

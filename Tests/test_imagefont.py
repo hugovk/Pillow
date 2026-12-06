@@ -695,13 +695,11 @@ def test_find_font(
 
     def fake_walker(path: str) -> list[tuple[str, list[str], list[str]]]:
         if path == font_directory:
-            return [
-                (
-                    path,
-                    [],
-                    ["Arial.ttf", "Single.otf", "Duplicate.otf", "Duplicate.ttf"],
-                )
-            ]
+            return [(
+                path,
+                [],
+                ["Arial.ttf", "Single.otf", "Duplicate.otf", "Duplicate.ttf"],
+            )]
         return [(path, [], ["some_random_font.ttf"])]
 
     monkeypatch.setattr(os, "walk", fake_walker)

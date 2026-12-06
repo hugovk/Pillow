@@ -528,8 +528,7 @@ class DdsRgbDecoder(ImageFile.PyDecoder):
             )
             data[i::mask_count] = bytes(
                 # Remove the zero padding, and scale it to 8 bits
-                int((((value & mask) >> offset) / total) * 255)
-                for value in values
+                int((((value & mask) >> offset) / total) * 255) for value in values
             )
         self.set_as_raw(data)
         return -1, 0

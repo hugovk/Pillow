@@ -888,14 +888,12 @@ def test_rounded_rectangle_corners(
     )
 
     # Assert
-    suffix = "".join(
-        (
-            ("y" if top_left else "n"),
-            ("y" if top_right else "n"),
-            ("y" if bottom_right else "n"),
-            ("y" if bottom_left else "n"),
-        )
-    )
+    suffix = "".join((
+        ("y" if top_left else "n"),
+        ("y" if top_right else "n"),
+        ("y" if bottom_right else "n"),
+        ("y" if bottom_left else "n"),
+    ))
     assert_image_equal_tofile(
         im, "Tests/images/imagedraw_rounded_rectangle_corners_" + suffix + ".png"
     )

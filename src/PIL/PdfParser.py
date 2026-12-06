@@ -890,8 +890,9 @@ class PdfParser:
             )
             check_format_condition(
                 expect_indirect is None
-                or expect_indirect
-                == IndirectReference(int(m.group(1)), int(m.group(2))),
+                or expect_indirect == IndirectReference(
+                    int(m.group(1)), int(m.group(2))
+                ),
                 "indirect object definition different than expected",
             )
             object, object_offset = cls.get_value(

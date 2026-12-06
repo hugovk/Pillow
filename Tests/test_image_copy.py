@@ -73,14 +73,14 @@ def test_copy_info_list() -> None:
     with Image.open(f) as im:
         # Copy
         im_copy = im.copy()
-        assert im_copy.info[(2, 25)] is not im.info[(2, 25)]
+        assert im_copy.info[2, 25] is not im.info[2, 25]
 
-        im_copy.info[(2, 25)].append(b"KeywordForCopy")
-        assert im.info[(2, 25)] == [b"Keyword1", b"Keyword2"]
+        im_copy.info[2, 25].append(b"KeywordForCopy")
+        assert im.info[2, 25] == [b"Keyword1", b"Keyword2"]
 
         # Transform
         im_transform = im.transform(im.size, Image.Transform.AFFINE, [1, 0, 0, 0, 1, 0])
-        assert im_transform.info[(2, 25)] is not im.info[(2, 25)]
+        assert im_transform.info[2, 25] is not im.info[2, 25]
 
-        im_transform.info[(2, 25)].append(b"KeywordForTransform")
-        assert im.info[(2, 25)] == [b"Keyword1", b"Keyword2"]
+        im_transform.info[2, 25].append(b"KeywordForTransform")
+        assert im.info[2, 25] == [b"Keyword1", b"Keyword2"]

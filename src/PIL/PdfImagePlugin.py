@@ -75,18 +75,14 @@ def _write_image(
         if features.check("libtiff"):
             decode_filter = "CCITTFaxDecode"
             dict_obj["BitsPerComponent"] = 1
-            params = PdfParser.PdfArray(
-                [
-                    PdfParser.PdfDict(
-                        {
-                            "K": -1,
-                            "BlackIs1": True,
-                            "Columns": width,
-                            "Rows": height,
-                        }
-                    )
-                ]
-            )
+            params = PdfParser.PdfArray([
+                PdfParser.PdfDict({
+                    "K": -1,
+                    "BlackIs1": True,
+                    "Columns": width,
+                    "Rows": height,
+                })
+            ])
         else:
             decode_filter = "DCTDecode"
         dict_obj["ColorSpace"] = PdfParser.PdfName("DeviceGray")

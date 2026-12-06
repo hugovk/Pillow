@@ -24,14 +24,10 @@ class TestImageTransform:
             ImageTransform.QuadTransform(
                 (0, 0, 0, im.height, im.width, im.height, im.width, 0)
             ),
-            ImageTransform.MeshTransform(
-                [
-                    (
-                        (0, 0, *im.size),
-                        (0, 0, 0, im.height, im.width, im.height, im.width, 0),
-                    )
-                ]
-            ),
+            ImageTransform.MeshTransform([(
+                (0, 0, *im.size),
+                (0, 0, 0, im.height, im.width, im.height, im.width, 0),
+            )]),
         ):
             assert_image_equal(im, im.transform(im.size, transform))
 
@@ -198,12 +194,10 @@ class TestImageTransform:
 
         colors = im.getcolors()
         assert colors is not None
-        assert sorted(colors) == sorted(
-            (
-                (20 * 10, opaque),
-                (20 * 10, transparent),
-            )
-        )
+        assert sorted(colors) == sorted((
+            (20 * 10, opaque),
+            (20 * 10, transparent),
+        ))
 
     @pytest.mark.parametrize("mode", ("RGBA", "LA"))
     def test_nearest_resize(self, mode: str) -> None:

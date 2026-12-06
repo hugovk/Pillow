@@ -98,8 +98,8 @@ class IptcImageFile(ImageFile.ImageFile):
                 self.info[tag] = tagdata
 
         # mode
-        layers = self.info[(3, 60)][0]
-        component = self.info[(3, 60)][1]
+        layers = self.info[3, 60][0]
+        component = self.info[3, 60][1]
         if layers == 1 and not component:
             self._mode = "L"
             band = None
@@ -109,7 +109,7 @@ class IptcImageFile(ImageFile.ImageFile):
             elif layers == 4 and component:
                 self._mode = "CMYK"
             if (3, 65) in self.info:
-                band = self.info[(3, 65)][0] - 1
+                band = self.info[3, 65][0] - 1
             else:
                 band = 0
 

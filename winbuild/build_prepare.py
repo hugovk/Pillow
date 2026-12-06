@@ -48,15 +48,13 @@ def cmd_nmake(
     target: str = "",
     params: list[str] | None = None,
 ) -> str:
-    return " ".join(
-        [
-            "{nmake}",
-            "-nologo",
-            f'-f "{makefile}"' if makefile is not None else "",
-            f'{" ".join(params)}' if params is not None else "",
-            f'"{target}"',
-        ]
-    )
+    return " ".join([
+        "{nmake}",
+        "-nologo",
+        f'-f "{makefile}"' if makefile is not None else "",
+        f'{" ".join(params)}' if params is not None else "",
+        f'"{target}"',
+    ])
 
 
 def cmds_cmake(
@@ -70,23 +68,21 @@ def cmds_cmake(
         target = " ".join(target)
 
     return [
-        " ".join(
-            [
-                "{cmake}",
-                cmake_system,
-                f"-DCMAKE_BUILD_TYPE={build_type}",
-                "-DCMAKE_VERBOSE_MAKEFILE=ON",
-                "-DCMAKE_RULE_MESSAGES:BOOL=OFF",  # for NMake
-                "-DCMAKE_C_COMPILER=cl.exe",  # for Ninja
-                "-DCMAKE_CXX_COMPILER=cl.exe",  # for Ninja
-                "-DCMAKE_C_FLAGS=-nologo",
-                "-DCMAKE_CXX_FLAGS=-nologo",
-                *params,
-                '-G "{cmake_generator}"',
-                f'-B "{build_dir}"',
-                "-S .",
-            ]
-        ),
+        " ".join([
+            "{cmake}",
+            cmake_system,
+            f"-DCMAKE_BUILD_TYPE={build_type}",
+            "-DCMAKE_VERBOSE_MAKEFILE=ON",
+            "-DCMAKE_RULE_MESSAGES:BOOL=OFF",  # for NMake
+            "-DCMAKE_C_COMPILER=cl.exe",  # for Ninja
+            "-DCMAKE_CXX_COMPILER=cl.exe",  # for Ninja
+            "-DCMAKE_C_FLAGS=-nologo",
+            "-DCMAKE_CXX_FLAGS=-nologo",
+            *params,
+            '-G "{cmake_generator}"',
+            f'-B "{build_dir}"',
+            "-S .",
+        ]),
         f'{{cmake}} --build "{build_dir}" --clean-first --parallel --target {target}',
     ]
 
@@ -97,16 +93,14 @@ def cmd_msbuild(
     target: str = "Build",
     plat: str = "{msbuild_arch}",
 ) -> str:
-    return " ".join(
-        [
-            "{msbuild}",
-            f"{file}",
-            f'/t:"{target}"',
-            f'/p:Configuration="{configuration}"',
-            f"/p:Platform={plat}",
-            "/m",
-        ]
-    )
+    return " ".join([
+        "{msbuild}",
+        f"{file}",
+        f'/t:"{target}"',
+        f'/p:Configuration="{configuration}"',
+        f"/p:Platform={plat}",
+        "/m",
+    ])
 
 
 SF_PROJECTS = "https://sourceforge.net/projects"
@@ -275,8 +269,10 @@ DEPS: dict[str, dict[str, Any]] = {
         "libs": [r"libtiff\*.lib"],
     },
     "libpng": {
-        "url": f"{SF_PROJECTS}/libpng/files/libpng{V['libpng-xy']}/{V['libpng']}/"
-        f"FILENAME/download",
+        "url": (
+            f"{SF_PROJECTS}/libpng/files/libpng{V['libpng-xy']}/{V['libpng']}/"
+            f"FILENAME/download"
+        ),
         "filename": f"libpng-{V['libpng']}.tar.gz",
         "license": "LICENSE",
         "build": [
@@ -415,17 +411,15 @@ DEPS: dict[str, dict[str, Any]] = {
             cmd_copy(r"COPYING", rf"{{bin_dir}}\fribidi-{V['fribidi']}-COPYING"),
             cmd_copy(r"{winbuild_dir}\fribidi.cmake", r"CMakeLists.txt"),
             # generated tab.i files cannot be cross-compiled
-            " ^&^& ".join(
-                [
-                    "if {fribidi_gen}==FALSE cmd /c call {vcvarsall} {vcvars_host_arch}",  # noqa: E501
-                    *cmds_cmake(
-                        "fribidi-gen",
-                        "-DGEN=TRUE",
-                        build_dir="build_host",
-                        cmake_system="",
-                    ),
-                ]
-            ),
+            " ^&^& ".join([
+                "if {fribidi_gen}==FALSE cmd /c call {vcvarsall} {vcvars_host_arch}",  # noqa: E501
+                *cmds_cmake(
+                    "fribidi-gen",
+                    "-DGEN=TRUE",
+                    build_dir="build_host",
+                    cmake_system="",
+                ),
+            ]),
             *cmds_cmake("fribidi", "-DGEN={fribidi_gen}", cmake_system=""),
         ],
         "bins": [r"*.dll"],
@@ -475,20 +469,18 @@ def find_msvs(architecture: str, host_architecture: str) -> dict[str, str] | Non
 
     try:
         vspath = (
-            subprocess.check_output(
-                [
-                    os.path.join(
-                        root, "Microsoft Visual Studio", "Installer", "vswhere.exe"
-                    ),
-                    "-latest",
-                    "-prerelease",
-                    *requires,
-                    "-property",
-                    "installationPath",
-                    "-products",
-                    "*",
-                ]
-            )
+            subprocess.check_output([
+                os.path.join(
+                    root, "Microsoft Visual Studio", "Installer", "vswhere.exe"
+                ),
+                "-latest",
+                "-prerelease",
+                *requires,
+                "-property",
+                "installationPath",
+                "-products",
+                "*",
+            ])
             .decode(encoding="mbcs")
             .strip()
         )

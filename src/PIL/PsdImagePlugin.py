@@ -89,7 +89,7 @@ class PsdImageFile(ImageFile.SeekableImageFile):
         psd_channels = i16(s, 12)
         psd_mode = i16(s, 24)
 
-        mode, channels = MODES[(psd_mode, psd_bits)]
+        mode, channels = MODES[psd_mode, psd_bits]
 
         if channels > psd_channels:
             msg = "not enough channels"

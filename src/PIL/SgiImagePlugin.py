@@ -89,7 +89,7 @@ class SgiImageFile(ImageFile.ImageFile):
 
         # determine mode from bits/zsize
         try:
-            rawmode = MODES[(bpc, dimension, zsize)]
+            rawmode = MODES[bpc, dimension, zsize]
         except KeyError:
             msg = "Unsupported SGI image mode"
             raise ValueError(msg)

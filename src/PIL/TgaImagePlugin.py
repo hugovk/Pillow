@@ -135,7 +135,7 @@ class TgaImageFile(ImageFile.ImageFile):
 
         # setup tile descriptor
         try:
-            rawmode = MODES[(imagetype & 7, depth)]
+            rawmode = MODES[imagetype & 7, depth]
         except KeyError:
             return  # cannot decode
         if imagetype & 8:

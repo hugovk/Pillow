@@ -494,7 +494,7 @@ class PngStream(ChunkStream):
             return s
         self.im_size = i32(s, 0), i32(s, 4)
         try:
-            self.im_mode, self.im_rawmode = _MODES[(s[8], s[9])]
+            self.im_mode, self.im_rawmode = _MODES[s[8], s[9]]
         except KeyError:
             pass
         if s[12]:

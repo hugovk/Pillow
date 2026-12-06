@@ -126,21 +126,23 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "type": "library",
             "name": "fribidi-shim",
             "version": "1.x",
-            "description": "FriBiDi runtime-loading shim "
-            "(vendored in src/thirdparty/fribidi-shim/); "
-            "loads libfribidi dynamically",
+            "description": (
+                "FriBiDi runtime-loading shim "
+                "(vendored in src/thirdparty/fribidi-shim/); "
+                "loads libfribidi dynamically"
+            ),
             "licenses": [{"license": {"id": "MIT-CMU"}}],
-            "hashes": [
-                {
-                    "alg": "SHA-256",
-                    "content": sha256_file(thirdparty / "fribidi-shim" / "fribidi.c"),
-                }
-            ],
+            "hashes": [{
+                "alg": "SHA-256",
+                "content": sha256_file(thirdparty / "fribidi-shim" / "fribidi.c"),
+            }],
             "pedigree": {
-                "notes": "Pillow-authored shim; not taken from an upstream project. "
-                "fribidi.h declares the subset of FriBiDi's public API types, "
-                "constants and function signatures needed to load libfribidi "
-                "at runtime. No FriBiDi implementation code is included."
+                "notes": (
+                    "Pillow-authored shim; not taken from an upstream project. "
+                    "fribidi.h declares the subset of FriBiDi's public API types, "
+                    "constants and function signatures needed to load libfribidi "
+                    "at runtime. No FriBiDi implementation code is included."
+                )
             },
             "externalReferences": [
                 {"type": "website", "url": "https://github.com/fribidi/fribidi"},
@@ -150,15 +152,15 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "bom-ref": "pkg:github/python/pythoncapi-compat",
             "type": "library",
             "name": "pythoncapi_compat",
-            "description": "Backport header for new CPython C-API functions "
-            "(vendored in src/thirdparty/pythoncapi_compat.h)",
+            "description": (
+                "Backport header for new CPython C-API functions "
+                "(vendored in src/thirdparty/pythoncapi_compat.h)"
+            ),
             "licenses": [{"license": {"id": "0BSD"}}],
-            "hashes": [
-                {
-                    "alg": "SHA-256",
-                    "content": sha256_file(thirdparty / "pythoncapi_compat.h"),
-                }
-            ],
+            "hashes": [{
+                "alg": "SHA-256",
+                "content": sha256_file(thirdparty / "pythoncapi_compat.h"),
+            }],
             "pedigree": {
                 "notes": "Vendored unmodified from upstream python/pythoncapi-compat."
             },
@@ -174,31 +176,26 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "type": "library",
             "name": "raqm",
             "version": "0.11.0",
-            "description": "Complex text layout library "
-            "(vendored in src/thirdparty/raqm/)",
+            "description": (
+                "Complex text layout library " "(vendored in src/thirdparty/raqm/)"
+            ),
             "licenses": [{"license": {"id": "MIT"}}],
-            "hashes": [
-                {
-                    "alg": "SHA-256",
-                    "content": sha256_file(thirdparty / "raqm" / "raqm.c"),
-                }
-            ],
+            "hashes": [{
+                "alg": "SHA-256",
+                "content": sha256_file(thirdparty / "raqm" / "raqm.c"),
+            }],
             "pedigree": {
-                "ancestors": [
-                    {
-                        "bom-ref": "pkg:github/HOST-Oman/libraqm@0.11.0#upstream",
-                        "type": "library",
-                        "name": "raqm",
-                        "version": "0.11.0",
-                        "purl": "pkg:github/HOST-Oman/libraqm@0.11.0",
-                        "externalReferences": [
-                            {
-                                "type": "distribution",
-                                "url": "https://github.com/HOST-Oman/libraqm/releases/tag/v0.11.0",
-                            }
-                        ],
-                    }
-                ],
+                "ancestors": [{
+                    "bom-ref": "pkg:github/HOST-Oman/libraqm@0.11.0#upstream",
+                    "type": "library",
+                    "name": "raqm",
+                    "version": "0.11.0",
+                    "purl": "pkg:github/HOST-Oman/libraqm@0.11.0",
+                    "externalReferences": [{
+                        "type": "distribution",
+                        "url": "https://github.com/HOST-Oman/libraqm/releases/tag/v0.11.0",
+                    }],
+                }],
                 "patches": [
                     {
                         "type": "unofficial",
@@ -262,8 +259,10 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "name": "FreeType",
             "version": dep_versions.pop("freetype").replace("-", "."),
             "scope": "optional",
-            "description": "Font rendering (optional, used by PIL._imagingft). "
-            "Required for text/font support.",
+            "description": (
+                "Font rendering (optional, used by PIL._imagingft). "
+                "Required for text/font support."
+            ),
             "licenses": [{"license": {"id": "FTL"}}],
             "externalReferences": [
                 {"type": "website", "url": "https://freetype.org"},
@@ -279,8 +278,9 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "name": "Brotli",
             "version": dep_versions.pop("brotli"),
             "scope": "optional",
-            "description": "Lossless compression algorithm. "
-            "Required for WOFF2 font support.",
+            "description": (
+                "Lossless compression algorithm. " "Required for WOFF2 font support."
+            ),
             "licenses": [{"license": {"id": "MIT"}}],
             "externalReferences": [
                 {"type": "website", "url": "https://brotli.org"},
@@ -296,8 +296,10 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "name": "bzip2",
             "version": dep_versions.pop("bzip2"),
             "scope": "optional",
-            "description": "bzip2 compression (optional, used by FreeType for "
-            "compressed fonts; built for Linux wheels only).",
+            "description": (
+                "bzip2 compression (optional, used by FreeType for "
+                "compressed fonts; built for Linux wheels only)."
+            ),
             "licenses": [{"license": {"id": "bzip2-1.0.6"}}],
             "externalReferences": [
                 {"type": "website", "url": "https://sourceware.org/bzip2/"},
@@ -313,8 +315,10 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "name": "FriBiDi",
             "version": dep_versions.pop("fribidi"),
             "scope": "optional",
-            "description": "Unicode bidi algorithm library (optional, "
-            "loaded at runtime by fribidi-shim).",
+            "description": (
+                "Unicode bidi algorithm library (optional, "
+                "loaded at runtime by fribidi-shim)."
+            ),
             "licenses": [{"license": {"id": "LGPL-2.1-or-later"}}],
             "externalReferences": [
                 {"type": "website", "url": "https://github.com/fribidi/fribidi"},
@@ -330,8 +334,10 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "name": "HarfBuzz",
             "version": dep_versions.pop("harfbuzz"),
             "scope": "optional",
-            "description": "Text shaping (optional, required by libraqm "
-            "for complex text layout).",
+            "description": (
+                "Text shaping (optional, required by libraqm "
+                "for complex text layout)."
+            ),
             "licenses": [{"license": {"id": "MIT"}}],
             "externalReferences": [
                 {"type": "website", "url": "https://harfbuzz.github.io"},
@@ -350,34 +356,32 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "description": "AVIF codec (optional, used by PIL._avif).",
             "licenses": [{"license": {"id": "BSD-2-Clause"}}],
             "pedigree": {
-                "ancestors": [
-                    {
-                        "bom-ref": "pkg:github/aomediacodec/libavif@1.4.2#upstream",
-                        "type": "library",
-                        "name": "libavif",
-                        "version": "1.4.2",
-                        "purl": "pkg:github/aomediacodec/libavif@1.4.2",
-                        "externalReferences": [
-                            {
-                                "type": "distribution",
-                                "url": "https://github.com/AOMediaCodec/libavif/releases/tag/v1.4.2",
-                            }
-                        ],
-                    }
-                ],
+                "ancestors": [{
+                    "bom-ref": "pkg:github/aomediacodec/libavif@1.4.2#upstream",
+                    "type": "library",
+                    "name": "libavif",
+                    "version": "1.4.2",
+                    "purl": "pkg:github/aomediacodec/libavif@1.4.2",
+                    "externalReferences": [{
+                        "type": "distribution",
+                        "url": "https://github.com/AOMediaCodec/libavif/releases/tag/v1.4.2",
+                    }],
+                }],
                 "patches": [
                     {
                         "type": "unofficial",
                         "diff": {
                             "text": {
                                 # partially apply https://github.com/AOMediaCodec/libavif/pull/3460/changes/c81f7ecfa0f13786b15336961686300781144beb
-                                "content": base64.b64encode(
-                                    (
-                                        Path(__file__).parent.parent
-                                        / "patches"
-                                        / "libavif.patch"
-                                    ).read_bytes()
-                                ).decode(),
+                                "content": (
+                                    base64.b64encode(
+                                        (
+                                            Path(__file__).parent.parent
+                                            / "patches"
+                                            / "libavif.patch"
+                                        ).read_bytes()
+                                    ).decode()
+                                ),
                                 "encoding": "base64",
                             }
                         },
@@ -417,8 +421,10 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "type": "library",
             "name": "libjpeg-turbo",
             "version": dep_versions.pop("jpegturbo"),
-            "description": "JPEG codec, a libjpeg-compatible replacement for libjpeg "
-            "(required by default; disable with -C jpeg=disable).",
+            "description": (
+                "JPEG codec, a libjpeg-compatible replacement for libjpeg "
+                "(required by default; disable with -C jpeg=disable)."
+            ),
             "licenses": [
                 {"license": {"id": "IJG"}},
                 {"license": {"id": "BSD-3-Clause"}},
@@ -437,8 +443,10 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "name": "libpng",
             "version": dep_versions.pop("libpng"),
             "scope": "optional",
-            "description": "PNG codec (optional, used by FreeType for "
-            "PNG-embedded bitmap fonts).",
+            "description": (
+                "PNG codec (optional, used by FreeType for "
+                "PNG-embedded bitmap fonts)."
+            ),
             "licenses": [{"license": {"id": "libpng-2.0"}}],
             "externalReferences": [
                 {
@@ -492,8 +500,10 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "name": "libxcb",
             "version": dep_versions.pop("libxcb"),
             "scope": "optional",
-            "description": "X11 screen-grab support (optional, "
-            "used by PIL._imaging on macOS and Linux).",
+            "description": (
+                "X11 screen-grab support (optional, "
+                "used by PIL._imaging on macOS and Linux)."
+            ),
             "licenses": [{"license": {"id": "X11"}}],
             "externalReferences": [
                 {"type": "website", "url": "https://xcb.freedesktop.org"},
@@ -528,34 +538,32 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "description": "JPEG 2000 codec (optional).",
             "licenses": [{"license": {"id": "BSD-2-Clause"}}],
             "pedigree": {
-                "ancestors": [
-                    {
-                        "bom-ref": "pkg:generic/openjpeg@2.5.4#upstream",
-                        "type": "library",
-                        "name": "OpenJPEG",
-                        "version": "2.5.4",
-                        "purl": "pkg:generic/openjpeg@2.5.4",
-                        "externalReferences": [
-                            {
-                                "type": "distribution",
-                                "url": "https://github.com/uclouvain/openjpeg/releases/tag/v2.5.4",
-                            }
-                        ],
-                    }
-                ],
+                "ancestors": [{
+                    "bom-ref": "pkg:generic/openjpeg@2.5.4#upstream",
+                    "type": "library",
+                    "name": "OpenJPEG",
+                    "version": "2.5.4",
+                    "purl": "pkg:generic/openjpeg@2.5.4",
+                    "externalReferences": [{
+                        "type": "distribution",
+                        "url": "https://github.com/uclouvain/openjpeg/releases/tag/v2.5.4",
+                    }],
+                }],
                 "patches": [
                     {
                         "type": "cherry-pick",
                         "diff": {
                             "text": {
                                 # apply https://github.com/uclouvain/openjpeg/commit/91d08b11a72764f6d199f32fa0c1b1abd4edc2ad
-                                "content": base64.b64encode(
-                                    (
-                                        Path(__file__).parent.parent
-                                        / "patches"
-                                        / "v2.5.4.tar.gz.patch"
-                                    ).read_bytes()
-                                ).decode(),
+                                "content": (
+                                    base64.b64encode(
+                                        (
+                                            Path(__file__).parent.parent
+                                            / "patches"
+                                            / "v2.5.4.tar.gz.patch"
+                                        ).read_bytes()
+                                    ).decode()
+                                ),
                                 "encoding": "base64",
                             }
                         },
@@ -613,9 +621,11 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "type": "library",
             "name": "zlib-ng",
             "version": dep_versions.pop("zlib-ng"),
-            "description": "Deflate/PNG compression, built in zlib-compatible mode "
-            "as a replacement for zlib (required by default; "
-            "disable with -C zlib=disable).",
+            "description": (
+                "Deflate/PNG compression, built in zlib-compatible mode "
+                "as a replacement for zlib (required by default; "
+                "disable with -C zlib=disable)."
+            ),
             "licenses": [{"license": {"id": "Zlib"}}],
             "externalReferences": [
                 {
@@ -634,8 +644,10 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "name": "Zstandard",
             "version": dep_versions.pop("zstd"),
             "scope": "optional",
-            "description": "Zstandard compression (optional, used by libtiff; "
-            "built for Linux wheels only).",
+            "description": (
+                "Zstandard compression (optional, used by libtiff; "
+                "built for Linux wheels only)."
+            ),
             "licenses": [{"expression": "BSD-3-Clause OR GPL-2.0-only"}],
             "externalReferences": [
                 {
@@ -724,13 +736,11 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "timestamp": now,
             "lifecycles": [{"phase": "build"}],
             "tools": {
-                "components": [
-                    {
-                        "type": "application",
-                        "name": "generate-sbom.py",
-                        "group": "pillow",
-                    }
-                ]
+                "components": [{
+                    "type": "application",
+                    "name": "generate-sbom.py",
+                    "group": "pillow",
+                }]
             },
             "component": metadata_component,
         },

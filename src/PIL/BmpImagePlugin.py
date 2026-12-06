@@ -247,14 +247,14 @@ class BmpImageFile(ImageFile.ImageFile):
                     and file_info["rgba_mask"] in SUPPORTED[file_info["bits"]]
                 ):
                     assert isinstance(file_info["rgba_mask"], tuple)
-                    raw_mode = MASK_MODES[(file_info["bits"], file_info["rgba_mask"])]
+                    raw_mode = MASK_MODES[file_info["bits"], file_info["rgba_mask"]]
                     self._mode = "RGBA" if "A" in raw_mode else self.mode
                 elif (
                     file_info["bits"] in (24, 16)
                     and file_info["rgb_mask"] in SUPPORTED[file_info["bits"]]
                 ):
                     assert isinstance(file_info["rgb_mask"], tuple)
-                    raw_mode = MASK_MODES[(file_info["bits"], file_info["rgb_mask"])]
+                    raw_mode = MASK_MODES[file_info["bits"], file_info["rgb_mask"]]
                 else:
                     msg = "Unsupported BMP bitfields layout"
                     raise OSError(msg)

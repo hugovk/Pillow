@@ -508,7 +508,7 @@ def test_pclr() -> None:
         assert im.mode == "P"
         assert im.palette is not None
         assert len(im.palette.colors) == 256
-        assert im.palette.colors[(255, 255, 255)] == 0
+        assert im.palette.colors[255, 255, 255] == 0
 
     for enumcs in (0, 15, 17):
         with open(f"{EXTRA_DIR}/issue104_jpxstream.jp2", "rb") as fp:
@@ -524,7 +524,7 @@ def test_pclr() -> None:
         assert im.palette is not None
         assert im.palette.mode == "CMYK"
         assert len(im.palette.colors) == 139
-        assert im.palette.colors[(0, 0, 0, 0)] == 0
+        assert im.palette.colors[0, 0, 0, 0] == 0
 
 
 def test_comment() -> None:

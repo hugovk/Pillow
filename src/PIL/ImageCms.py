@@ -196,7 +196,7 @@ _MAX_FLAG = reduce(operator.or_, Flags)
 _FLAGS = {
     "MATRIXINPUT": 1,
     "MATRIXOUTPUT": 2,
-    "MATRIXONLY": (1 | 2),
+    "MATRIXONLY": 1 | 2,
     "NOWHITEONWHITEFIXUP": 4,  # Don't hot fix scum dot
     # Don't create prelinearization tables on precalculated transforms
     # (internal use):

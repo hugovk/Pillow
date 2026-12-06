@@ -452,7 +452,7 @@ def _populate() -> None:
         TAGS[k] = v[0]
         if len(v) == 4:
             for sk, sv in v[3].items():
-                TAGS[(k, sv)] = sk
+                TAGS[k, sv] = sk
 
         TAGS_V2[k] = TagInfo(k, *v)
 

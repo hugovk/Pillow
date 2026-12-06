@@ -932,15 +932,13 @@ class Image:
             msg = "not a bitmap"
             raise ValueError(msg)
         data = self.tobytes("xbm")
-        return b"".join(
-            [
-                f"#define {name}_width {self.size[0]}\n".encode("ascii"),
-                f"#define {name}_height {self.size[1]}\n".encode("ascii"),
-                f"static char {name}_bits[] = {{\n".encode("ascii"),
-                data,
-                b"};",
-            ]
-        )
+        return b"".join([
+            f"#define {name}_width {self.size[0]}\n".encode("ascii"),
+            f"#define {name}_height {self.size[1]}\n".encode("ascii"),
+            f"static char {name}_bits[] = {{\n".encode("ascii"),
+            data,
+            b"};",
+        ])
 
     def frombytes(
         self,
