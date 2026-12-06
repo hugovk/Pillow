@@ -177,7 +177,7 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "name": "raqm",
             "version": "0.11.0",
             "description": (
-                "Complex text layout library " "(vendored in src/thirdparty/raqm/)"
+                "Complex text layout library (vendored in src/thirdparty/raqm/)"
             ),
             "licenses": [{"license": {"id": "MIT"}}],
             "hashes": [{
@@ -279,7 +279,7 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
             "version": dep_versions.pop("brotli"),
             "scope": "optional",
             "description": (
-                "Lossless compression algorithm. " "Required for WOFF2 font support."
+                "Lossless compression algorithm. Required for WOFF2 font support."
             ),
             "licenses": [{"license": {"id": "MIT"}}],
             "externalReferences": [

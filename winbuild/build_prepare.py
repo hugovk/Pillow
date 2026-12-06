@@ -412,7 +412,7 @@ DEPS: dict[str, dict[str, Any]] = {
             cmd_copy(r"{winbuild_dir}\fribidi.cmake", r"CMakeLists.txt"),
             # generated tab.i files cannot be cross-compiled
             " ^&^& ".join([
-                "if {fribidi_gen}==FALSE cmd /c call {vcvarsall} {vcvars_host_arch}",  # noqa: E501
+                "if {fribidi_gen}==FALSE cmd /c call {vcvarsall} {vcvars_host_arch}",
                 *cmds_cmake(
                     "fribidi-gen",
                     "-DGEN=TRUE",
