@@ -443,8 +443,8 @@ DEPS: dict[str, dict[str, Any]] = {
         "license": "LICENSE",
         "patch": {
             r"cmake\Modules\LocalDav1d.cmake": {
-                # dav1d 1.5.5 fixes building with MSVC 19.52 and later
-                'set(AVIF_DAV1D_TAG "1.5.3")': 'set(AVIF_DAV1D_TAG "1.5.5")',
+                # dav1d 1.5.5 or later is needed to build with MSVC 19.52 and later
+                'set(AVIF_DAV1D_TAG "1.5.3")': 'set(AVIF_DAV1D_TAG "1.6.0")',
             },
             r"src\write.c": {
                 # https://github.com/AOMediaCodec/libavif/pull/3452

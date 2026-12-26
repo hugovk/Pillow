@@ -386,7 +386,7 @@ def generate(pillow_version: str, dep_versions: dict[str, str]) -> dict:
                 ],
                 "notes": (
                     "Vendored from upstream libavif 1.4.2, "
-                    "patched to use dav1d 1.5.5 on Windows "
+                    "patched to use dav1d 1.6.0 on Windows "
                     "and to apply src changes from AOMediaCodec/libavif#3452."
                 ),
             },
